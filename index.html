@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treasure Box · Ladies DGroup</title>
+<meta name="theme-color" content="#17322A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..700;1,500..700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== SETTINGS: paste your Apps Script web app URL in the script below (SCRIPT_URL) ====== */
+  :root {
+    --evergreen: #17322A;
+    --evergreen-2: #21443A;
+    --cream: #FAF5EA;
+    --paper: #FFFDF7;
+    --gold: #C79A3B;
+    --gold-dark: #8A6418;
+    --gold-light: #D9B565;
+    --sand: #F1E6CC;
+    --ink: #2B2A25;
+    --ink-soft: #4A4840;
+    --on-dark: #F3ECDC;
+    --on-dark-soft: #D6CFBD;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Nunito Sans', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    background: var(--evergreen);
+    color: var(--on-dark);
+    padding: calc(40px + env(safe-area-inset-top)) 0 36px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold-dark); margin: 0 0 10px;
+  }
+  .hero .eyebrow { color: var(--gold-light); }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600; font-size: 52px; line-height: 1;
+    margin: 0 0 18px; color: var(--on-dark);
+  }
+  .rule { width: 56px; height: 3px; background: var(--gold); margin: 0 auto 18px; border: 0; }
+  .verse {
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    font-size: 24px; line-height: 1.3; margin: 0;
+  }
+  .ref {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-light); margin: 12px 0 0;
+  }
+
+  /* Tabs */
+  .tabs {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--cream);
+    border-bottom: 1px solid #E6DCC4;
+  }
+  .tabs .wrap { display: flex; gap: 4px; padding: 0 12px; }
+  .tab {
+    flex: 1; appearance: none; border: 0; background: none; cursor: pointer;
+    font: 700 15px var(--sans); color: var(--ink-soft);
+    padding: 16px 4px 13px; border-bottom: 3px solid transparent;
+  }
+  .tab[aria-selected="true"] { color: var(--evergreen); border-bottom-color: var(--gold); }
+
+  main { padding: 28px 0 40px; }
+  .panel[hidden] { display: none; }
+  h2.section {
+    font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1.1;
+    color: var(--evergreen); margin: 0 0 8px;
+  }
+  .lead { color: var(--ink-soft); margin: 0 0 24px; }
+
+  /* Name */
+  .card {
+    background: var(--paper); border-radius: 14px; border-top: 4px solid var(--gold);
+    padding: 20px; margin: 0 0 18px; box-shadow: 0 1px 2px rgba(23,50,42,.06);
+  }
+  label.field { display: block; font-weight: 700; margin: 0 0 8px; color: var(--evergreen); }
+  input[type="text"], textarea {
+    width: 100%; font: 17px var(--sans); color: var(--ink);
+    background: #fff; border: 1.5px solid #E2D6BA; border-radius: 10px;
+    padding: 12px 14px;
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(199,154,59,.2); }
+  .namebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
+  .namebar p { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--evergreen); }
+  .link { appearance: none; border: 0; background: none; color: var(--gold-dark); font: 700 15px var(--sans); cursor: pointer; padding: 6px 0; text-decoration: underline; }
+
+  /* Slips */
+  .slip-head { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 12px; }
+  .num {
+    font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: .9;
+    color: var(--gold-dark); min-width: 26px;
+  }
+  .slip h3 { font-size: 18px; margin: 2px 0 0; color: var(--evergreen); }
+  .hint { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .share {
+    display: flex; align-items: center; gap: 10px; margin: 12px 0 0;
+    font-size: 15px; font-weight: 700; color: var(--evergreen); cursor: pointer;
+  }
+  .share input { width: 22px; height: 22px; accent-color: var(--evergreen); margin: 0; }
+  .share small { font-weight: 400; color: var(--ink-soft); }
+  .slip.word { background: var(--evergreen); border-top-color: var(--gold-light); }
+  .slip.word h3, .slip.word .share { color: var(--on-dark); }
+  .slip.word .hint, .slip.word .share small { color: var(--on-dark-soft); }
+  .slip.word .num { color: var(--gold-light); }
+  .slip.word textarea { min-height: 64px; }
+
+  .btn {
+    display: block; width: 100%; appearance: none; border: 0; cursor: pointer;
+    background: var(--evergreen); color: var(--on-dark);
+    font: 700 17px var(--sans); padding: 16px; border-radius: 12px;
+  }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn.ghost { background: var(--sand); color: var(--evergreen); }
+  .status { min-height: 24px; margin: 12px 0 0; text-align: center; font-weight: 700; color: var(--evergreen); }
+  .status.err { color: #9B2C2C; }
+  .note { font-size: 14px; color: var(--ink-soft); text-align: center; margin: 10px 0 0; }
+
+  /* Wall */
+  .wall-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 18px; -webkit-overflow-scrolling: touch; }
+  .chip {
+    appearance: none; border: 1.5px solid #E2D6BA; background: var(--paper); color: var(--ink-soft);
+    font: 700 14px var(--sans); padding: 8px 14px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--evergreen); border-color: var(--evergreen); color: var(--on-dark); }
+  .post .type { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); margin: 0 0 8px; }
+  .post .text { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 23px; line-height: 1.3; margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .post .who { margin: 0; font-weight: 700; color: var(--evergreen); }
+  .post.word { background: var(--evergreen); border-top-color: var(--gold-light); color: var(--on-dark); }
+  .post.word .type { color: var(--gold-light); }
+  .post.word .who { color: var(--gold-light); }
+  .empty { text-align: center; color: var(--ink-soft); padding: 28px 8px; }
+
+  /* Message */
+  .msg-card .num { font-size: 44px; }
+  .msg-card h3 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 30px; color: var(--gold-dark); margin: 0 0 6px; }
+  .msg-card p { margin: 0 0 8px; color: var(--ink-soft); }
+  .msg-card .greek { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--evergreen); }
+  .quote {
+    background: var(--sand); border-radius: 12px; padding: 16px 18px; margin: 10px 0 0;
+    font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.3; color: var(--ink);
+  }
+  .quote cite { display: block; font: normal 700 12px var(--sans); letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); margin-top: 8px; }
+  .dark-block { background: var(--evergreen); color: var(--on-dark); border-radius: 14px; padding: 26px 22px; margin: 0 0 18px; text-align: center; }
+  .dark-block .eyebrow { color: var(--gold-light); }
+  .dark-block p.big { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+  .dark-block p.small { color: var(--on-dark-soft); margin: 0; }
+
+  footer {
+    background: var(--evergreen); color: var(--gold-light); text-align: center;
+    font-family: var(--serif); font-style: italic; font-size: 22px;
+    padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Ladies DGroup · Christmas 2026</p>
+    <h1>Treasure Box</h1>
+    <hr class="rule">
+    <p class="verse">“But Mary treasured up all these things, pondering them in her heart.”</p>
+    <p class="ref">Luke 2:19 · ESV</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tabbtn-box" aria-controls="tab-box" aria-selected="true" data-tab="box">My box</button>
+    <button class="tab" role="tab" id="tabbtn-wall" aria-controls="tab-wall" aria-selected="false" data-tab="wall">Group wall</button>
+    <button class="tab" role="tab" id="tabbtn-message" aria-controls="tab-message" aria-selected="false" data-tab="message">The message</button>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <!-- MY BOX -->
+    <section class="panel" id="tab-box" role="tabpanel" aria-labelledby="tabbtn-box">
+
+      <form class="card" id="nameForm" hidden>
+        <label class="field" for="nameInput">What’s your first name?</label>
+        <input type="text" id="nameInput" maxlength="40" autocomplete="given-name" placeholder="e.g. Chari" required>
+        <button class="btn" type="submit" style="margin-top:14px">Open my Treasure Box</button>
+      </form>
+
+      <div id="boxArea" hidden>
+        <div class="namebar">
+          <p>Hi, <span id="nameText"></span>!</p>
+          <button class="link" type="button" id="changeName">Change name</button>
+        </div>
+        <p class="lead">Write one thing on each slip. Your slips stay private on this phone. Tick “Share with the group” only on the ones you want the ladies to see.</p>
+
+        <div id="slips"></div>
+
+        <button class="btn" type="button" id="saveBtn">Save my Treasure Box</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="note">Shared slips show on the Group wall with your name. Untick and save again to take one down.</p>
+      </div>
+    </section>
+
+    <!-- GROUP WALL -->
+    <section class="panel" id="tab-wall" role="tabpanel" aria-labelledby="tabbtn-wall" hidden>
+      <div class="wall-top">
+        <h2 class="section">Group wall</h2>
+        <button class="link" type="button" id="refreshBtn">Refresh</button>
+      </div>
+      <p class="lead">What God did in our year, shared by the ladies.</p>
+      <div class="chips" id="chips"></div>
+      <div id="wall"></div>
+    </section>
+
+    <!-- THE MESSAGE -->
+    <section class="panel" id="tab-message" role="tabpanel" aria-labelledby="tabbtn-message" hidden>
+      <h2 class="section">Treasure &amp; Ponder</h2>
+      <p class="lead">Don’t throw away the pieces of 2026 you don’t understand. Treasure them, ponder them with God, and let them turn into praise.</p>
+
+      <div class="card msg-card">
+        <div class="slip-head">
+          <span class="num">1</span>
+          <div>
+            <h3>Receive it</h3>
+            <p>Mary said yes before she understood. She asked, “How will this be?” and got an answer, not a full explanation.</p>
+          </div>
+        </div>
+        <div class="quote">“Behold, I am the servant of the Lord; let it be to me according to your word.”<cite>Luke 1:38 · ESV</cite></div>
+      </div>
+
+      <div class="card msg-card">
+        <div class="slip-head">
+          <span class="num">2</span>
+          <div>
+            <h3>Treasure it</h3>
+            <p><span class="greek">syntēreō</span>: to keep safe, to guard closely.</p>
+            <p>Mary kept every piece, even the hard words like Simeon’s “a sword will pierce through your own soul also” (Luke 2:35). God wastes nothing.</p>
+          </div>
+        </div>
+        <div class="quote">“For those who love God all things work together for good.”<cite>Romans 8:28 · ESV</cite></div>
+      </div>
+
+      <div class="card msg-card">
+        <div class="slip-head">
+          <span class="num">3</span>
+          <div>
+            <h3>Ponder it</h3>
+            <p><span class="greek">symballō</span>: to throw together, to place side by side.</p>
+            <p>Worry turns things over without God. Pondering turns them over with God. Mary pondered for over 30 years, to the cross and the upper room.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dark-block">
+        <p class="eyebrow">The parol</p>
+        <p class="big">Just bamboo and paper, until the light shines through. Then it becomes the star of Christmas.</p>
+        <p class="small">Our year is the same: separate pieces that make sense when Christ’s light shines through them.</p>
+      </div>
+
+      <div class="card msg-card">
+        <h3>Pondering leads to praise</h3>
+        <div class="quote">“And the shepherds returned, glorifying and praising God for all they had heard and seen.”<cite>Luke 2:20 · ESV</cite></div>
+        <p style="margin-top:12px">Same fields, same sheep, but they went back different.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>Receive it. Treasure it. Ponder it. Praise Him.</footer>
+
+<script>
+/* ====== SETTINGS ======
+   After you deploy the Apps Script (see README), paste its web app URL here.
+   It ends in /exec. Leave it empty to run in private-only mode. */
+const SCRIPT_URL = "";
+
+const SLIPS = [
+  { type: "gift",     title: "A gift",          hint: "Something God gave you this year",      placeholder: "This year God gave me…" },
+  { type: "hard",     title: "A hard thing",    hint: "Something you still don’t understand",  placeholder: "I still don’t understand…" },
+  { type: "surprise", title: "A surprise",      hint: "Something you didn’t see coming",       placeholder: "I didn’t see this coming…" },
+  { type: "word",     title: "A word for 2027", hint: "A word or verse to carry with you",     placeholder: "My word for 2027 is…" }
+];
+const LABELS = { gift: "A gift", hard: "A hard thing", surprise: "A surprise", word: "Word for 2027" };
+const STORE_KEY = "treasureBox2026";
+
+/* ---------- Local storage (private, on this device) ---------- */
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+}
+function save(data) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); return true; } catch (e) { return false; }
+}
+function makeId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+
+let state = load();
+if (!state.device) { state.device = makeId(); save(state); }
+state.slips = state.slips || {};
+
+/* ---------- Tabs ---------- */
+const tabs = document.querySelectorAll(".tab");
+tabs.forEach(btn => btn.addEventListener("click", () => showTab(btn.dataset.tab)));
+function showTab(name) {
+  tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  ["box", "wall", "message"].forEach(t => { document.getElementById("tab-" + t).hidden = (t !== name); });
+  if (name === "wall") loadWall();
+  window.scrollTo({ top: document.querySelector(".tabs").offsetTop, behavior: "smooth" });
+}
+
+/* ---------- Name ---------- */
+const nameForm = document.getElementById("nameForm");
+const nameInput = document.getElementById("nameInput");
+const boxArea = document.getElementById("boxArea");
+function renderName() {
+  const has = !!(state.name && state.name.trim());
+  nameForm.hidden = has;
+  boxArea.hidden = !has;
+  if (has) document.getElementById("nameText").textContent = state.name;
+  else nameInput.value = "";
+}
+nameForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const n = nameInput.value.trim().slice(0, 40);
+  if (!n) return;
+  state.name = n; save(state); renderName();
+});
+document.getElementById("changeName").addEventListener("click", () => {
+  nameInput.value = state.name || "";
+  state.name = ""; renderName();
+  nameInput.value = load().name || "";
+  nameInput.focus();
+});
+
+/* ---------- Slips ---------- */
+const slipsEl = document.getElementById("slips");
+SLIPS.forEach((s, i) => {
+  const saved = state.slips[s.type] || {};
+  const card = document.createElement("article");
+  card.className = "card slip" + (s.type === "word" ? " word" : "");
+
+  const head = document.createElement("div");
+  head.className = "slip-head";
+  const num = document.createElement("span");
+  num.className = "num"; num.textContent = String(i + 1);
+  const txt = document.createElement("div");
+  const h = document.createElement("h3"); h.textContent = s.title;
+  const p = document.createElement("p"); p.className = "hint"; p.textContent = s.hint;
+  txt.append(h, p); head.append(num, txt);
+
+  const ta = document.createElement("textarea");
+  ta.id = "t-" + s.type; ta.maxLength = 500; ta.rows = s.type === "word" ? 2 : 3;
+  ta.placeholder = s.placeholder; ta.value = saved.text || "";
+  ta.setAttribute("aria-label", s.title + ": " + s.hint);
+
+  const lab = document.createElement("label");
+  lab.className = "share";
+  const cb = document.createElement("input");
+  cb.type = "checkbox"; cb.id = "s-" + s.type; cb.checked = !!saved.share;
+  const span = document.createElement("span");
+  span.innerHTML = "Share with the group <small>(shows your name)</small>";
+  lab.append(cb, span);
+
+  card.append(head, ta, lab);
+  slipsEl.append(card);
+});
+
+const statusEl = document.getElementById("status");
+const saveBtn = document.getElementById("saveBtn");
+function setStatus(msg, isErr) {
+  statusEl.textContent = msg;
+  statusEl.classList.toggle("err", !!isErr);
+}
+
+saveBtn.addEventListener("click", async () => {
+  SLIPS.forEach(s => {
+    state.slips[s.type] = {
+      text: document.getElementById("t-" + s.type).value.trim(),
+      share: document.getElementById("s-" + s.type).checked
+    };
+  });
+  state.savedAt = new Date().toISOString();
+  const okLocal = save(state);
+
+  const shared = SLIPS
+    .filter(s => state.slips[s.type].share && state.slips[s.type].text)
+    .map(s => ({ type: s.type, text: state.slips[s.type].text }));
+  const hadShared = !!state.everShared;
+
+  if (!SCRIPT_URL || (!shared.length && !hadShared)) {
+    setStatus(okLocal ? "Saved in your Treasure Box." : "Couldn’t save on this phone. Try another browser.", !okLocal);
+    if (SCRIPT_URL === "" && shared.length) setStatus("Saved privately. The group wall isn’t set up yet.");
+    return;
+  }
+
+  saveBtn.disabled = true;
+  setStatus("Saving and sharing…");
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ device: state.device, name: state.name, items: shared })
+    });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || "Something went wrong");
+    state.everShared = shared.length > 0 || hadShared;
+    save(state);
+    setStatus(shared.length
+      ? "Saved. " + shared.length + (shared.length === 1 ? " slip is" : " slips are") + " on the Group wall."
+      : "Saved. Nothing of yours is on the Group wall.");
+  } catch (err) {
+    setStatus("Saved on your phone, but sharing didn’t go through. Check your internet and tap Save again.", true);
+  } finally {
+    saveBtn.disabled = false;
+  }
+});
+
+/* ---------- Group wall ---------- */
+let wallItems = [];
+let filter = "all";
+const wallEl = document.getElementById("wall");
+const chipsEl = document.getElementById("chips");
+const FILTERS = [["all", "All"], ["gift", "Gifts"], ["hard", "Hard things"], ["surprise", "Surprises"], ["word", "2027 words"]];
+FILTERS.forEach(([key, label]) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = label;
+  b.setAttribute("aria-pressed", String(key === filter));
+  b.addEventListener("click", () => {
+    filter = key;
+    chipsEl.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+    renderWall();
+  });
+  chipsEl.append(b);
+});
+document.getElementById("refreshBtn").addEventListener("click", loadWall);
+
+function showEmpty(msg) {
+  wallEl.innerHTML = "";
+  const d = document.createElement("p");
+  d.className = "empty"; d.textContent = msg;
+  wallEl.append(d);
+}
+
+async function loadWall() {
+  if (!SCRIPT_URL) { showEmpty("The group wall isn’t set up yet. Your private Treasure Box still works."); return; }
+  showEmpty("Loading the wall…");
+  try {
+    const res = await fetch(SCRIPT_URL + (SCRIPT_URL.includes("?") ? "&" : "?") + "t=" + Date.now());
+    const out = await res.json();
+    if (!out.ok) throw new Error();
+    wallItems = out.items || [];
+    renderWall();
+  } catch (e) {
+    showEmpty("Couldn’t load the wall. Check your internet and tap Refresh.");
+  }
+}
+
+function renderWall() {
+  const items = wallItems.filter(it => filter === "all" || it.type === filter);
+  if (!items.length) { showEmpty(filter === "all" ? "No slips shared yet. Be the first!" : "Nothing shared here yet."); return; }
+  wallEl.innerHTML = "";
+  items.forEach(it => {
+    const c = document.createElement("article");
+    c.className = "card post" + (it.type === "word" ? " word" : "");
+    const t = document.createElement("p"); t.className = "type"; t.textContent = LABELS[it.type] || "";
+    const x = document.createElement("p"); x.className = "text"; x.textContent = it.text;
+    const w = document.createElement("p"); w.className = "who"; w.textContent = "— " + it.name;
+    c.append(t, x, w);
+    wallEl.append(c);
+  });
+}
+
+renderName();
+</script>
+</body>
+</html>
