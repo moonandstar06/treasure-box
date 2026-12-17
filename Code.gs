@@ -4,11 +4,12 @@
  * then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  */
 
+const SHEET_ID = '1201O0C1ppGf0T3mf-nksimSYmq03z44cMaYbiildXXE'; // your Treasure Box Wall sheet
 const SHEET_NAME = 'Wall';
 const TYPES = ['gift', 'hard', 'surprise', 'word'];
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
